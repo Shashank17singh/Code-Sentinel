@@ -224,10 +224,10 @@ Measured against a curated benchmark of 30 code samples (12 AI-generated, 9 tidy
 
 ---
 
-## Known Limitations
+## Operational Considerations & Limitations
 
-- **Heuristic Indicators:** High-discipline human programmers write clean, well-documented code that can share structural patterns with frontier AI models; flags must be verified via human review.
-- **Subprocess Sandbox:** The execution sandbox isolates memory and limits runtime durations, but does not provide complete kernel virtualization; untrusted execution on public instances is disabled by default.
+- **Heuristic Indicators**: High-discipline human programmers write clean, well-documented code that can share structural patterns with frontier AI models; flags must be verified via human review.
+- **Subprocess Sandbox**: The execution sandbox isolates memory and limits runtime durations, but does not provide complete kernel virtualization; untrusted execution on public instances is disabled by default.
 
 ---
 
