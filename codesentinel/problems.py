@@ -16,6 +16,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from codesentinel.config import PROBLEMS_DIR
+from codesentinel.sample_io import read_sample, sample_paths
 
 
 @dataclass(frozen=True)
@@ -35,13 +36,13 @@ class Problem:
 def _read_py_folder(folder: Path) -> dict[str, str]:
     if not folder.exists():
         return {}
-    return {f.stem: f.read_text(encoding="utf-8") for f in sorted(folder.glob("*.py"))}
+    return {f.stem: read_sample(f) for f in sample_paths(folder)}
 
 
 def list_problems(problems_dir: Path = PROBLEMS_DIR, with_submissions: bool = False) -> list[str]:
     ids = sorted(p.name for p in problems_dir.iterdir() if p.is_dir())
     if with_submissions:
-        ids = [i for i in ids if any((problems_dir / i / "submissions").glob("*.py"))]
+        ids = [i for i in ids if sample_paths(problems_dir / i / "submissions")]
     return ids
 
 

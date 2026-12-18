@@ -10,6 +10,7 @@ from codesentinel import APP_NAME, __version__
 from codesentinel.analysis import ClassAnalysis
 from codesentinel.config import AGENT_MAX_ATTEMPTS, DEFAULT_MODEL
 from codesentinel.llm import LLMClient, MissingAPIKeyError
+from codesentinel.sample_io import sample_path
 from codesentinel.problems import list_problems, load_problem
 
 
@@ -189,7 +190,7 @@ def cmd_generate_samples(args) -> None:
     llm = _llm(args)
 
     def write(path, problem, n):
-        if path.exists():
+        if sample_path(path).exists():
             print(f"  cached   {path.name}")
             return
         model = REFERENCE_MODELS[n % len(REFERENCE_MODELS)]
