@@ -22,8 +22,8 @@ from codesentinel.ai_style import heuristic_score, llm_judge
 from codesentinel.config import EVALS_DIR
 from codesentinel.llm import LLMClient
 from codesentinel.problems import Problem, load_problem
-from codesentinel.sample_io import read_sample, sample_paths
 from codesentinel.reference import reference_match
+from codesentinel.sample_io import read_sample, sample_paths
 
 DATASET = EVALS_DIR / "dataset"
 LLM_CACHE = EVALS_DIR / "llm_cache.json"
