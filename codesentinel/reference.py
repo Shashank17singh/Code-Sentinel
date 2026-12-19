@@ -25,6 +25,7 @@ from codesentinel.config import (
 )
 from codesentinel.llm import LLMClient
 from codesentinel.moss import compare, fingerprint
+from codesentinel.sample_io import sample_path, write_sample_text
 from codesentinel.problems import Problem
 
 
@@ -71,11 +72,11 @@ def generate_references(llm: LLMClient, problem: Problem, force: bool = False, l
         short = model.split("/")[-1]
         for run in range(1, REFERENCE_RUNS_PER_MODEL + 1):
             path = folder / f"{short}_{run}.py"
-            if path.exists() and not force:
+            if sample_path(path).exists() and not force:
                 log(f"  cached   {path.name}")
                 continue
             try:
-                path.write_text(ask_for_solution(llm, reference_prompt(problem), model), encoding="utf-8")
+                write_sample_text(path, ask_for_solution(llm, reference_prompt(problem), model))
                 log(f"  wrote    {path.name}")
             except Exception as exc:  # keep going: one failing model should not stop the batch
                 log(f"  failed   {path.name}: {exc}")
