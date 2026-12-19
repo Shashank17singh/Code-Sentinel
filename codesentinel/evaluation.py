@@ -22,6 +22,7 @@ from codesentinel.ai_style import heuristic_score, llm_judge
 from codesentinel.config import EVALS_DIR
 from codesentinel.llm import LLMClient
 from codesentinel.problems import Problem, load_problem
+from codesentinel.sample_io import read_sample, sample_paths
 from codesentinel.reference import reference_match
 
 DATASET = EVALS_DIR / "dataset"
@@ -32,14 +33,14 @@ LABELS = ["ai", "human_clean", "human_messy"]
 def load_dataset(dataset: Path = DATASET) -> list[dict]:
     samples = []
     for label in LABELS:
-        for f in sorted((dataset / label).glob("*.py")):
+        for f in sample_paths(dataset / label):
             samples.append(
                 {
                     "name": f"{label}/{f.stem}",
                     "label": label,
                     "is_ai": label == "ai",
                     "problem": f.stem.split("__")[0],
-                    "code": f.read_text(encoding="utf-8"),
+                    "code": read_sample(f),
                 }
             )
     return samples
