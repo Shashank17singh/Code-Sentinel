@@ -10,8 +10,8 @@ from codesentinel import APP_NAME, __version__
 from codesentinel.analysis import ClassAnalysis
 from codesentinel.config import AGENT_MAX_ATTEMPTS, DEFAULT_MODEL
 from codesentinel.llm import LLMClient, MissingAPIKeyError
-from codesentinel.sample_io import sample_path
 from codesentinel.problems import list_problems, load_problem
+from codesentinel.sample_io import sample_path
 
 
 def _llm(args) -> LLMClient:

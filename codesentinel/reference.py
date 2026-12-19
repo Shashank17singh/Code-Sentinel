@@ -25,8 +25,8 @@ from codesentinel.config import (
 )
 from codesentinel.llm import LLMClient
 from codesentinel.moss import compare, fingerprint
-from codesentinel.sample_io import sample_path, write_sample_text
 from codesentinel.problems import Problem
+from codesentinel.sample_io import sample_path, write_sample_text
 
 
 def extract_code(text: str) -> str:
