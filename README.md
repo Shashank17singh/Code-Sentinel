@@ -7,6 +7,12 @@ An evidence-based integrity triage system for coding assessments, powered by MOS
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [checked-in benchmark corpus](data/evals/dataset/) contains **30 code samples**: 12 AI-generated, 9 clean human-labelled and 9 messy human-labelled. The [problem directory](data/problems/) contains four assessment problems.
+- **Automated validation:** 29 pytest tests passed; **68% measured Python statement coverage** for the `codesentinel` package in the Python 3.10 job (908 statements, 292 missed) ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/Code-Sentinel/actions/runs/50378935978), commit `4a82a75`). This is statement coverage for the named package, not whole-system or branch coverage.
+- **Measurement limits:** The prior detector table below is reported on this small curated corpus, not proof of authorship or a generalization benchmark. The audit verified corpus composition and CI coverage but did not rerun the detector comparisons.
+
 ## Overview
 
 Code Sentinel is an integrity triage system for programming assessments designed to assist instructors in determining **whom to ask a follow-up interview question**, rather than issuing automated accusations of plagiarism. It aggregates orthogonal dimensions of empirical evidence: winnowed k-gram token fingerprinting (MOSS-style structural copying), identical test case failure signatures across independent student solutions, lexical similarity against AI reference answers, and heuristic styling signals.
