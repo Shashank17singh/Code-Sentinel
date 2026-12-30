@@ -4,10 +4,10 @@
 
 **An evidence-based integrity triage system for coding assessments powered by MOSS-style fingerprinting, a Groq LLM investigator, and Streamlit**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-F55036?style=for-the-badge&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Forensics-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-CI%20Tests-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Triage%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM%20Investigator-F55036?style=for-the-badge&logoColor=white)
 
 </div>
 
