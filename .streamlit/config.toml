@@ -5,10 +5,10 @@ headless = true
 gatherUsageStats = false
 
 [theme]
-# Editor dark with a passing-check green, set in mono.
+# Editor dark with a passing-check green.
 base = "dark"
 primaryColor = "#2ea043"
 backgroundColor = "#0d1117"
 secondaryBackgroundColor = "#161b22"
 textColor = "#e6edf3"
-font = "monospace"
+font = "sans-serif"

@@ -27,6 +27,15 @@ from codesentinel.reviews import DECISIONS, load_reviews, save_review
 from codesentinel.same_bug import wrong_answers
 
 st.set_page_config(page_title=APP_NAME, layout="wide")
+st.html("""
+<style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
+[data-testid="stSidebarHeader"] { position: absolute; right: 0; z-index: 1; }
+[data-testid="stSidebarUserContent"] { padding-bottom: 1rem; }
+[data-testid="stSidebarUserContent"] :is(h1, h2, h3) { padding-right: 2.5rem; }
+</style>
+""")
 
 RISK_BADGE = {"LOW": ":green-badge[LOW]", "MEDIUM": ":orange-badge[MEDIUM]", "HIGH": ":red-badge[HIGH]"}
 UPLOADED = "uploaded"
